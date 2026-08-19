@@ -73,7 +73,9 @@ body {
   font-family: var(--font-mono);
 }
 
-/* Load-choreography mask-reveal primitive */
+/* Load-choreography mask-reveal primitive. Visible by default — the JS effect
+   (Hero.tsx) sets the hidden pre-animation state itself via gsap.set() before
+   animating in, so content simply stays visible if JS never runs. */
 .mask {
   display: inline-block;
   overflow: hidden;
@@ -81,15 +83,13 @@ body {
 }
 .mask i {
   display: inline-block;
-  transform: translateY(110%);
   font-style: normal;
 }
 
-/* Scroll-reveal primitive — only hidden once a blocking head script confirms JS is
-   running (see layout.tsx), so content stays fully visible if JS fails to load. */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(28px);
+/* Scroll-reveal primitive. Same principle as .mask above: visible by default;
+   Reveal.tsx sets the hidden starting state itself once its effect runs. */
+.reveal {
+  opacity: 1;
 }
 
 /* Fine paper grain */

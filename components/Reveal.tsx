@@ -21,10 +21,12 @@ export default function Reveal({
     if (!el) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      gsap.set(el, { opacity: 1, y: 0 });
-      return;
-    }
+    if (reduceMotion) return; // CSS default is already the fully-visible end state
+
+    // Hide it ourselves, synchronously, right before wiring up the reveal —
+    // matches Hero.tsx's approach so a visitor without JS just sees the
+    // finished layout rather than a permanently-hidden one.
+    gsap.set(el, { opacity: 0, y: 28 });
 
     let fired = false;
     const reveal = () => {

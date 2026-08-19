@@ -13,11 +13,13 @@ export default function Hero() {
     const masks = rootRef.current?.querySelectorAll<HTMLElement>(".mask i") ?? [];
     const rest = rootRef.current?.querySelectorAll<HTMLElement>("[data-hero-fade]") ?? [];
 
-    if (reduceMotion) {
-      gsap.set(masks, { yPercent: 0 });
-      gsap.set(rest, { opacity: 1, y: 0 });
-      return;
-    }
+    if (reduceMotion) return; // CSS default is already the fully-visible end state
+
+    // Set the pre-animation hidden state ourselves, synchronously, rather than
+    // relying on a CSS default — so a visitor without JS (or before this effect
+    // runs) simply sees the finished layout instead of a permanently hidden one.
+    gsap.set(masks, { yPercent: 110 });
+    gsap.set(rest, { opacity: 0, y: 16 });
 
     document.documentElement.style.overflow = "hidden";
     const release = () => {

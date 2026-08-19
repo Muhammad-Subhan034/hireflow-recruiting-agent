@@ -35,15 +35,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${fraunces.variable} ${inter.variable} ${plexMono.variable} h-full`}
     >
-      <head>
-        {/* Blocking, synchronous: flips the reveal-animation baseline on before paint,
-            so if JS never loads, .reveal content simply never gets hidden. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
-          }}
-        />
-      </head>
       <body className="min-h-full flex flex-col bg-index text-ink font-body antialiased">
         <SmoothScrollProvider>
           <GrainOverlay />

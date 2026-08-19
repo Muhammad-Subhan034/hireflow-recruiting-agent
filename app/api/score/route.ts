@@ -9,7 +9,7 @@ import { insertCandidate, insertAuditEvent, insertRequestLog } from "@/lib/db";
 import type { Candidate, DemographicProxy } from "@/lib/types";
 
 export const runtime = "nodejs";
-export const maxDuration = 30;
+export const maxDuration = 60;
 
 function templatedRationale(breakdown: ReturnType<typeof buildFeatures>, label: string): string {
   const matched = breakdown.matchedSkills.length
@@ -117,6 +117,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ candidate, breakdown, probabilities: result.probabilities });
   } catch (err) {
     console.error("scoring failed", err);
-    return NextResponse.json({ error: "Scoring failed" }, { status: 500 });
+    const message = err instanceof Error ? err.message : "Scoring failed";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

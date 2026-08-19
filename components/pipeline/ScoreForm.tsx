@@ -91,9 +91,12 @@ export default function ScoreForm({ onScored }: { onScored: (c: Candidate) => vo
             required
             type="file"
             name="resume"
-            accept=".pdf,.docx,.txt"
+            accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.webp"
             className="mt-1 block w-full text-sm file:mr-3 file:rounded-sm file:border-0 file:bg-ink file:px-3 file:py-2 file:text-index file:text-xs file:uppercase file:tracking-wide"
           />
+          <span className="mt-1 block text-xs text-ink-soft">
+            PDF, DOCX, TXT, or a photo/scan (PNG, JPG)
+          </span>
         </label>
         <button
           type="submit"

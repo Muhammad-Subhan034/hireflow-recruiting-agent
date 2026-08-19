@@ -14,7 +14,7 @@ export default function Nav() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-ink/10 bg-index/85 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-ink/10 bg-index/97">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" className="font-display text-lg tracking-tight text-ink">
           Hireflow

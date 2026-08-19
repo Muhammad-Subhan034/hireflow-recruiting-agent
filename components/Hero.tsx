@@ -1,0 +1,93 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import Link from "next/link";
+import ResumeScan from "./ResumeScan";
+
+export default function Hero() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const masks = rootRef.current?.querySelectorAll<HTMLElement>(".mask i");
+    const rest = rootRef.current?.querySelectorAll<HTMLElement>("[data-hero-fade]");
+    if (reduceMotion || !masks) return;
+
+    document.documentElement.style.overflow = "hidden";
+    const tl = gsap.timeline({
+      delay: 0.15,
+      onComplete: () => {
+        document.documentElement.style.overflow = "";
+      },
+    });
+    tl.to(masks, { yPercent: 0, duration: 1.1, ease: "power4.out", stagger: 0.045 });
+    if (rest) {
+      tl.fromTo(
+        rest,
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.08 },
+        "-=0.6"
+      );
+    }
+    return () => {
+      tl.kill();
+      document.documentElement.style.overflow = "";
+    };
+  }, []);
+
+  return (
+    <section ref={rootRef} className="mx-auto max-w-6xl px-6 pb-20 pt-16 md:pt-24">
+      <div className="grid items-center gap-16 md:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <p
+            data-hero-fade
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-ink/15 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-ink-soft opacity-0"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-stamp" />
+            Human approves every decision
+          </p>
+          <h1 className="font-display text-[13vw] leading-[0.95] tracking-tight text-ink sm:text-6xl md:text-7xl">
+            <span className="mask">
+              <i>Score every</i>
+            </span>
+            <br />
+            <span className="mask">
+              <i>resume like a</i>
+            </span>
+            <br />
+            <span className="mask">
+              <i className="text-stamp">recruiter would.</i>
+            </span>
+          </h1>
+          <p
+            data-hero-fade
+            className="mt-7 max-w-md text-lg leading-relaxed text-ink-soft opacity-0"
+          >
+            Hireflow parses a resume against a job description with a trained
+            classifier, explains the score in plain language, and moves the
+            candidate through a real pipeline — but it never rejects anyone
+            without a human clicking the button.
+          </p>
+          <div data-hero-fade className="mt-9 flex flex-wrap items-center gap-4 opacity-0">
+            <Link
+              href="/pipeline"
+              className="rounded-sm bg-ink px-6 py-3 font-mono text-[13px] uppercase tracking-wide text-index transition-transform hover:-translate-y-0.5"
+            >
+              Open the pipeline →
+            </Link>
+            <Link
+              href="/bias"
+              className="rounded-sm border border-ink/20 px-6 py-3 font-mono text-[13px] uppercase tracking-wide text-ink transition-colors hover:bg-manila/30"
+            >
+              View bias audit
+            </Link>
+          </div>
+        </div>
+        <div className="flex justify-center md:justify-end">
+          <ResumeScan />
+        </div>
+      </div>
+    </section>
+  );
+}

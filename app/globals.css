@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  /* Hireflow token system — a recruiting ops desk: paper, ink, folders, a brass approval stamp */
+  --index: #eef0e8;      /* index-card paper — cool, not the default warm cream */
+  --index-dim: #e2e4d9;
+  --ink: #14181c;        /* near-black navy ink */
+  --ink-soft: #454d54;
+  --manila: #c9b896;     /* folder-tan surface */
+  --manila-line: #a8916a;
+  --stamp: #b8862b;      /* brass approval-stamp accent */
+  --stamp-soft: #e4b262;
+  --clearance: #4c6b4f;  /* cleared / advanced state */
+  --clearance-soft: #dbe6d4;
+  --redline: #9c3b30;    /* risk / reject flag */
+  --redline-soft: #f1d9d3;
+
+  --ease: cubic-bezier(0.16, 0.8, 0.24, 1);
+
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-plex-mono);
+}
+
+@theme inline {
+  --color-index: var(--index);
+  --color-index-dim: var(--index-dim);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-manila: var(--manila);
+  --color-manila-line: var(--manila-line);
+  --color-stamp: var(--stamp);
+  --color-stamp-soft: var(--stamp-soft);
+  --color-clearance: var(--clearance);
+  --color-clearance-soft: var(--clearance-soft);
+  --color-redline: var(--redline);
+  --color-redline-soft: var(--redline-soft);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--index);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--stamp);
+  color: var(--index);
+}
+
+/* Visible focus states everywhere — required even though nothing here hides the native cursor */
+:focus-visible {
+  outline: 2px solid var(--stamp);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Load-choreography mask-reveal primitive */
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+.mask i {
+  display: inline-block;
+  transform: translateY(110%);
+  font-style: normal;
+}
+
+/* Scroll-reveal primitive — only hidden once a blocking head script confirms JS is
+   running (see layout.tsx), so content stays fully visible if JS fails to load. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+/* Fine paper grain */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  z-index: 60;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mask i {
+    transform: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

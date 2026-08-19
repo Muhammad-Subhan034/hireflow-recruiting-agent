@@ -2,9 +2,6 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function Reveal({
   children,
@@ -22,20 +19,39 @@ export default function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) {
       gsap.set(el, { opacity: 1, y: 0 });
       return;
     }
-    const trigger = ScrollTrigger.create({
-      trigger: el,
-      start: "top 88%",
-      onEnter: () => {
-        gsap.to(el, { opacity: 1, y: 0, duration: 1.1, ease: "power3.out", delay });
+
+    let fired = false;
+    const reveal = () => {
+      if (fired) return;
+      fired = true;
+      gsap.to(el, { opacity: 1, y: 0, duration: 1.1, ease: "power3.out", delay });
+    };
+
+    // IntersectionObserver fires immediately for elements already in view on
+    // mount — unlike ScrollTrigger's onEnter, which only fires on a transition
+    // into view, so already-visible content wouldn't otherwise reveal itself
+    // without an actual scroll event.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) reveal();
       },
-      once: true,
-    });
-    return () => trigger.kill();
+      { threshold: 0.1, rootMargin: "0px 0px -10% 0px" }
+    );
+    observer.observe(el);
+
+    // Safety net: guarantee visibility even if the observer never fires.
+    const failsafe = window.setTimeout(reveal, 4000);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(failsafe);
+    };
   }, [delay]);
 
   return (

@@ -10,29 +10,41 @@ export default function Hero() {
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const masks = rootRef.current?.querySelectorAll<HTMLElement>(".mask i");
-    const rest = rootRef.current?.querySelectorAll<HTMLElement>("[data-hero-fade]");
-    if (reduceMotion || !masks) return;
+    const masks = rootRef.current?.querySelectorAll<HTMLElement>(".mask i") ?? [];
+    const rest = rootRef.current?.querySelectorAll<HTMLElement>("[data-hero-fade]") ?? [];
+
+    if (reduceMotion) {
+      gsap.set(masks, { yPercent: 0 });
+      gsap.set(rest, { opacity: 1, y: 0 });
+      return;
+    }
 
     document.documentElement.style.overflow = "hidden";
-    const tl = gsap.timeline({
-      delay: 0.15,
-      onComplete: () => {
-        document.documentElement.style.overflow = "";
-      },
-    });
-    tl.to(masks, { yPercent: 0, duration: 1.1, ease: "power4.out", stagger: 0.045 });
-    if (rest) {
-      tl.fromTo(
-        rest,
-        { opacity: 0, y: 16 },
-        { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.08 },
-        "-=0.6"
-      );
-    }
-    return () => {
-      tl.kill();
+    const release = () => {
       document.documentElement.style.overflow = "";
+    };
+
+    const tl = gsap.timeline({ delay: 0.15, onComplete: release });
+    tl.to(masks, { yPercent: 0, duration: 1.1, ease: "power4.out", stagger: 0.045 });
+    tl.fromTo(
+      rest,
+      { opacity: 0, y: 16 },
+      { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.08 },
+      "-=0.6"
+    );
+
+    // Safety net: rAF can stall in backgrounded/throttled tabs. Never let the
+    // load choreography leave the hero permanently invisible — force it to its
+    // end state if it hasn't finished on its own after a generous window.
+    const failsafe = window.setTimeout(() => {
+      if (tl.progress() < 1) tl.progress(1);
+      release();
+    }, 2500);
+
+    return () => {
+      window.clearTimeout(failsafe);
+      tl.kill();
+      release();
     };
   }, []);
 

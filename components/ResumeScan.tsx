@@ -40,7 +40,14 @@ export default function ResumeScan() {
       .to(chipRef.current, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, "-=0.15")
       .to(scanRef.current, { opacity: 0, duration: 0.3 }, "-=0.4");
 
+    // Safety net — see Hero.tsx: never leave fields/chip stuck mid-animation
+    // if rAF stalls (backgrounded tab, slow device).
+    const failsafe = window.setTimeout(() => {
+      if (tl.progress() < 1) tl.progress(1);
+    }, 3000);
+
     return () => {
+      window.clearTimeout(failsafe);
       tl.kill();
     };
   }, []);

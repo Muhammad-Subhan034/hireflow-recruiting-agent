@@ -10,7 +10,7 @@ export default function Footer() {
         </p>
         <a
           href="https://github.com/Muhammad-Subhan034/hireflow-recruiting-agent"
-          className="font-mono text-[12px] uppercase tracking-wide text-index/80 underline decoration-index/30 underline-offset-4 hover:text-index"
+          className="font-mono text-[12px] uppercase tracking-wide text-index/80 underline decoration-index/30 underline-offset-4 transition-all duration-200 hover:text-index hover:decoration-stamp"
         >
           Source on GitHub
         </a>

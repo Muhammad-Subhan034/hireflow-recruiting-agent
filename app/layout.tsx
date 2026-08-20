@@ -3,6 +3,8 @@ import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import GrainOverlay from "@/components/GrainOverlay";
+import ScrollProgress from "@/components/ScrollProgress";
+import StampCursor from "@/components/StampCursor";
 import Nav from "@/components/Nav";
 
 const fraunces = Fraunces({
@@ -38,6 +40,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-index text-ink font-body antialiased">
         <SmoothScrollProvider>
           <GrainOverlay />
+          <ScrollProgress />
+          <StampCursor />
           <Nav />
           {children}
         </SmoothScrollProvider>

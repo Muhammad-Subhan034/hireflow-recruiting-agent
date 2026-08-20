@@ -61,7 +61,7 @@ export default function BiasPage() {
         rate — the threshold used in real adverse-impact analysis.
       </Reveal>
 
-      <Reveal className="mt-10 grid gap-4 sm:grid-cols-3">
+      <Reveal variant="stamp-in" className="mt-10 grid gap-4 sm:grid-cols-3">
         <StatTile label="Records audited" value={String(dataset.length)} />
         <StatTile
           label="Impact ratio — school tier"
@@ -77,7 +77,7 @@ export default function BiasPage() {
         />
       </Reveal>
 
-      <Reveal className="mt-12 rounded-sm border border-ink/12 bg-white p-7">
+      <Reveal variant="clip-wipe" className="mt-12 rounded-sm border border-ink/12 bg-white p-7">
         <h2 className="font-display text-2xl text-ink">Advancement rate by school tier</h2>
         <p className="mt-1 text-sm text-ink-soft">Ordinal — darker means a more selective tier.</p>
         <div className="mt-6">
@@ -85,7 +85,7 @@ export default function BiasPage() {
         </div>
       </Reveal>
 
-      <Reveal className="mt-6 rounded-sm border border-ink/12 bg-white p-7">
+      <Reveal variant="clip-wipe" className="mt-6 rounded-sm border border-ink/12 bg-white p-7">
         <h2 className="font-display text-2xl text-ink">Advancement rate by name-origin proxy</h2>
         <p className="mt-1 text-sm text-ink-soft">
           Nominal groups — synthetic proxy fields, not real protected-class data.

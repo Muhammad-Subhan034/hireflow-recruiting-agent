@@ -32,14 +32,14 @@ export default async function MonitoringPage() {
         Score every candidate through the pipeline to see entries appear here.
       </Reveal>
 
-      <Reveal className="mt-10 grid gap-4 sm:grid-cols-4">
+      <Reveal variant="stamp-in" className="mt-10 grid gap-4 sm:grid-cols-4">
         <StatTile label="Requests logged" value={String(log.length)} />
         <StatTile label="Avg. latency" value={`${avgLatency}ms`} />
         <StatTile label="Avg. score" value={String(avgScore)} />
         <StatTile label="Rationale from LLM" value={`${llmRate}%`} hint="rest use the templated fallback" />
       </Reveal>
 
-      <Reveal className="mt-10 overflow-hidden rounded-sm border border-ink/12 bg-white">
+      <Reveal variant="clip-wipe" className="mt-10 overflow-hidden rounded-sm border border-ink/12 bg-white">
         {log.length === 0 ? (
           <p className="px-6 py-10 text-center text-sm text-ink-soft">
             No requests yet — score a resume from the pipeline to populate this log.

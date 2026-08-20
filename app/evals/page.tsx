@@ -28,13 +28,13 @@ export default function EvalsPage() {
         runs.
       </Reveal>
 
-      <Reveal className="mt-10 grid gap-4 sm:grid-cols-3">
+      <Reveal variant="stamp-in" className="mt-10 grid gap-4 sm:grid-cols-3">
         <StatTile label="Accuracy (held-out)" value={`${Math.round(evalMetrics.accuracy * 100)}%`} />
         <StatTile label="Train / test split" value={`${evalMetrics.trainSize} / ${evalMetrics.testSize}`} />
         <StatTile label="Classes" value={evalMetrics.classes.join(" / ")} />
       </Reveal>
 
-      <Reveal className="mt-10 overflow-hidden rounded-sm border border-ink/12 bg-white">
+      <Reveal variant="clip-wipe" className="mt-10 overflow-hidden rounded-sm border border-ink/12 bg-white">
         <table className="w-full border-collapse text-left text-sm">
           <thead className="bg-manila/20 font-mono text-[11px] uppercase tracking-wide text-ink-soft">
             <tr>
@@ -59,7 +59,7 @@ export default function EvalsPage() {
         </table>
       </Reveal>
 
-      <Reveal className="mt-10 rounded-sm border border-ink/12 bg-white p-7">
+      <Reveal variant="stamp-in" className="mt-10 rounded-sm border border-ink/12 bg-white p-7">
         <h2 className="font-display text-2xl text-ink">Confusion matrix</h2>
         <p className="mt-1 text-sm text-ink-soft">
           The &ldquo;possible&rdquo; class is genuinely the hardest to separate from

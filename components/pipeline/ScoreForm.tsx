@@ -101,9 +101,15 @@ export default function ScoreForm({ onScored }: { onScored: (c: Candidate) => vo
         <button
           type="submit"
           disabled={busy}
-          className="rounded-sm bg-ink px-5 py-2.5 font-mono text-[13px] uppercase tracking-wide text-index transition-opacity disabled:opacity-50"
+          className="group relative overflow-hidden rounded-sm bg-ink px-5 py-2.5 font-mono text-[13px] uppercase tracking-wide text-index transition-opacity disabled:opacity-50"
         >
-          {busy ? "Scoring…" : "Score resume"}
+          {!busy && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-index/20 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+            />
+          )}
+          <span className="relative">{busy ? "Scoring…" : "Score resume"}</span>
         </button>
         {error && <p className="text-sm text-redline">{error}</p>}
       </form>

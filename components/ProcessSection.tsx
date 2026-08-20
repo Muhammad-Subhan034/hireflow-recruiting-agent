@@ -32,7 +32,12 @@ export default function ProcessSection() {
         </Reveal>
         <div className="mt-10 grid gap-px overflow-hidden rounded-sm border border-ink/10 bg-ink/10 md:grid-cols-4">
           {STEPS.map((step, i) => (
-            <Reveal key={step.n} delay={i * 0.06} className="bg-index p-6">
+            <Reveal
+              key={step.n}
+              delay={i * 0.08}
+              variant="stamp-in"
+              className="bg-index p-6"
+            >
               <span className="font-display text-3xl text-manila-line">{step.n}</span>
               <h3 className="mt-4 font-display text-xl text-ink">{step.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{step.body}</p>
